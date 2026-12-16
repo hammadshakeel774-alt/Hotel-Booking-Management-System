@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Hotel Booking & Management System
 
@@ -38,3 +39,6 @@ Open in browser:
 ## Database
 
 The SQLite database is created automatically inside the database folder.
+=======
+# Hotel-Booking-Management-System
+>>>>>>> 9366b23385025e76ddb78937746b4ecb6cb8e91f
