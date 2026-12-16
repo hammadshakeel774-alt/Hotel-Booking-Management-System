@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | HotelPro{% endblock %}
+{% block heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="welcome">
+    <div>
+        <h2>Welcome to HotelPro</h2>
+        <p>Manage your hotel's daily operations from one place.</p>
+    </div>
+    <a class="btn" href="{{ url_for('add_room') }}">+ Add Room</a>
+</div>
+
+<div class="stats">
+    <div class="stat-card"><p>Total Rooms</p><h2>{{ total_rooms }}</h2></div>
+    <div class="stat-card"><p>Available Rooms</p><h2>{{ available }}</h2></div>
+    <div class="stat-card"><p>Occupied Rooms</p><h2>{{ occupied }}</h2></div>
+    <div class="stat-card"><p>Maintenance</p><h2>{{ maintenance }}</h2></div>
+    <div class="stat-card"><p>Total Guests</p><h2>{{ guests }}</h2></div>
+    <div class="stat-card"><p>Total Bookings</p><h2>{{ bookings }}</h2></div>
+</div>
+
+<div class="revenue-card">
+    <p>Total Collected Revenue</p>
+    <h2>Rs. {{ "%.2f"|format(revenue) }}</h2>
+</div>
+
+<div class="panel">
+    <h3>Recent Bookings</h3>
+    <div class="table-wrap">
+    <table>
+        <thead>
+        <tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        {% for b in recent %}
+        <tr>
+            <td>#{{ b.id }}</td>
+            <td>{{ b.guest_name }}</td>
+            <td>{{ b.room_number }}</td>
+            <td>{{ b.check_in }}</td>
+            <td>{{ b.check_out }}</td>
+            <td><span class="status">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No bookings available yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

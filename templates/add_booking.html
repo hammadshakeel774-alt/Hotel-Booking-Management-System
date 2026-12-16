@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+{% block title %}New Booking | HotelPro{% endblock %}
+{% block heading %}Create New Booking{% endblock %}
+
+{% block content %}
+<div class="form-panel">
+{% if not guests %}
+    <div class="alert danger">Register a guest before creating a booking.</div>
+    <a class="btn" href="{{ url_for('add_guest') }}">Register Guest</a>
+{% elif not rooms %}
+    <div class="alert danger">Add a room before creating a booking.</div>
+    <a class="btn" href="{{ url_for('add_room') }}">Add Room</a>
+{% else %}
+<form method="POST">
+    <div class="form-grid">
+        <label>Select Guest
+            <select name="guest_id" required>
+                {% for g in guests %}
+                <option value="{{ g.id }}">{{ g.name }} - {{ g.phone }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Select Room
+            <select name="room_id" required>
+                {% for r in rooms %}
+                <option value="{{ r.id }}">{{ r.room_number }} - {{ r.room_type }} - Rs. {{ r.price }}/night</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Check-in Date
+            <input type="date" name="check_in" min="{{ today }}" required>
+        </label>
+
+        <label>Check-out Date
+            <input type="date" name="check_out" min="{{ today }}" required>
+        </label>
+
+        <label>Number of Guests
+            <input type="number" name="guests_count" min="1" value="1" required>
+        </label>
+    </div>
+
+    <button class="btn">Create Booking</button>
+    <a class="btn-secondary" href="{{ url_for('bookings') }}">Cancel</a>
+</form>
+{% endif %}
+</div>
+{% endblock %}

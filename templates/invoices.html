@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block title %}Invoices | HotelPro{% endblock %}
+{% block heading %}Invoice Management{% endblock %}
+
+{% block content %}
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr><th>Invoice ID</th><th>Booking ID</th><th>Guest</th><th>Room</th><th>Date</th><th>Amount</th></tr>
+</thead>
+<tbody>
+{% for i in invoices %}
+<tr>
+    <td>#{{ i.id }}</td>
+    <td>#{{ i.booking_id }}</td>
+    <td>{{ i.guest_name }}</td>
+    <td>{{ i.room_number }}</td>
+    <td>{{ i.invoice_date }}</td>
+    <td>Rs. {{ "%.2f"|format(i.amount) }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6">No invoices generated yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

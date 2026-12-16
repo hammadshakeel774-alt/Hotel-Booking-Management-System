@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block title %}Guests | HotelPro{% endblock %}
+{% block heading %}Guest Management{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <p>Manage guest registration and personal records.</p>
+    <a class="btn" href="{{ url_for('add_guest') }}">+ Register Guest</a>
+</div>
+
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr><th>Name</th><th>Phone</th><th>Email</th><th>CNIC / Passport</th><th>Gender</th><th>Actions</th></tr>
+</thead>
+<tbody>
+{% for g in guests %}
+<tr>
+    <td>{{ g.name }}</td>
+    <td>{{ g.phone }}</td>
+    <td>{{ g.email }}</td>
+    <td>{{ g.cnic }}</td>
+    <td>{{ g.gender }}</td>
+    <td class="actions">
+        <a class="btn-small" href="{{ url_for('edit_guest', guest_id=g.id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete_guest', guest_id=g.id) }}" onsubmit="return confirm('Delete this guest?')">
+            <button class="btn-danger">Delete</button>
+        </form>
+    </td>
+</tr>
+{% else %}
+<tr><td colspan="6">No guests registered yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

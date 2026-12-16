@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+{% block title %}Bookings | HotelPro{% endblock %}
+{% block heading %}Booking Management{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <p>Manage reservations, check-in and checkout.</p>
+    <a class="btn" href="{{ url_for('add_booking') }}">+ New Booking</a>
+</div>
+
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+    <th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th>
+    <th>Check-out</th><th>Total</th><th>Status</th><th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for b in bookings %}
+<tr>
+    <td>#{{ b.id }}</td>
+    <td>{{ b.guest_name }}</td>
+    <td>{{ b.room_number }}</td>
+    <td>{{ b.check_in }}</td>
+    <td>{{ b.check_out }}</td>
+    <td>Rs. {{ "%.2f"|format(b.total_amount + b.extra_charges) }}</td>
+    <td><span class="status">{{ b.status }}</span></td>
+    <td class="actions">
+        {% if b.status == 'Booked' %}
+        <form method="POST" action="{{ url_for('checkin', booking_id=b.id) }}">
+            <button class="btn-small">Check-in</button>
+        </form>
+        <form method="POST" action="{{ url_for('cancel_booking', booking_id=b.id) }}" onsubmit="return confirm('Cancel booking?')">
+            <button class="btn-danger">Cancel</button>
+        </form>
+        {% elif b.status == 'Checked In' %}
+        <form method="POST" action="{{ url_for('checkout', booking_id=b.id) }}" onsubmit="return confirm('Complete checkout?')">
+            <button class="btn-small">Check-out</button>
+        </form>
+        <form method="POST" action="{{ url_for('add_charges', booking_id=b.id) }}" class="charge-form">
+            <input type="number" name="extra_charges" min="0.01" step="0.01" placeholder="Extra Rs." required>
+            <button class="btn-small">Add Charge</button>
+        </form>
+        {% else %}
+        Completed
+        {% endif %}
+    </td>
+</tr>
+{% else %}
+<tr><td colspan="8">No bookings found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

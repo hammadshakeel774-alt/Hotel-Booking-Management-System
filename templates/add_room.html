@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+{% block title %}Room Form | HotelPro{% endblock %}
+{% block heading %}{{ 'Edit Room' if room else 'Add New Room' }}{% endblock %}
+
+{% block content %}
+<div class="form-panel">
+<form method="POST">
+    <div class="form-grid">
+        <label>Room Number
+            <input name="room_number" required value="{{ room.room_number if room else '' }}" placeholder="101">
+        </label>
+
+        <label>Room Type
+            <select name="room_type" required>
+                {% for t in ['Single','Double','Deluxe','Suite'] %}
+                <option value="{{ t }}" {% if room and room.room_type == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Floor Number
+            <input type="number" name="floor" min="0" required value="{{ room.floor if room else 1 }}">
+        </label>
+
+        <label>Room Capacity
+            <input type="number" name="capacity" min="1" required value="{{ room.capacity if room else 1 }}">
+        </label>
+
+        <label>Price Per Night (Rs.)
+            <input type="number" name="price" min="0.01" step="0.01" required value="{{ room.price if room else '' }}">
+        </label>
+
+        <label>Room Status
+            <select name="status">
+                {% for s in ['Available','Maintenance'] %}
+                <option value="{{ s }}" {% if room and room.status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+
+    <label>Description
+        <textarea name="description">{{ room.description if room else '' }}</textarea>
+    </label>
+
+    <button class="btn">Save Room</button>
+    <a class="btn-secondary" href="{{ url_for('rooms') }}">Cancel</a>
+</form>
+</div>
+{% endblock %}

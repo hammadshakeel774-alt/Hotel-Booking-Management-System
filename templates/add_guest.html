@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block title %}Guest Form | HotelPro{% endblock %}
+{% block heading %}{{ 'Edit Guest' if guest else 'Register New Guest' }}{% endblock %}
+
+{% block content %}
+<div class="form-panel">
+<form method="POST">
+    <div class="form-grid">
+        <label>Full Name
+            <input name="name" required value="{{ guest.name if guest else '' }}">
+        </label>
+
+        <label>Phone Number
+            <input name="phone" required value="{{ guest.phone if guest else '' }}">
+        </label>
+
+        <label>Email Address
+            <input type="email" name="email" value="{{ guest.email if guest else '' }}">
+        </label>
+
+        <label>CNIC / Passport
+            <input name="cnic" value="{{ guest.cnic if guest else '' }}">
+        </label>
+
+        <label>Gender
+            <select name="gender">
+                {% for g in ['Male','Female','Other'] %}
+                <option value="{{ g }}" {% if guest and guest.gender == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+
+    <label>Address
+        <textarea name="address">{{ guest.address if guest else '' }}</textarea>
+    </label>
+
+    <button class="btn">Save Guest</button>
+    <a class="btn-secondary" href="{{ url_for('guests') }}">Cancel</a>
+</form>
+</div>
+{% endblock %}
